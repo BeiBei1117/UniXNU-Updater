@@ -1,0 +1,15 @@
+{
+  "_comment": "UniXNU OTA 客户端配置。manifest_urls 优先；否则按 github_repo(+mirrors) 与 base_url 自动拼接。",
+  "channel": "stable",
+  "github_repo": "zus12873/unixnu-huanmeng",
+  "mirrors": [
+    "https://gh-proxy.com/",
+    "https://ghfast.top/"
+  ],
+  "base_url": "",
+  "manifest_urls": [],
+  "auth_token": "",
+  "auth_hosts": [],
+  "public_key": "ota_ed25519.pub",
+  "timeout_seconds": 30
+}

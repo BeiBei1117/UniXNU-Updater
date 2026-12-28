@@ -1,0 +1,30 @@
+# Local signing keys, credentials and user settings
+/keys/
+*_ed25519
+*.key
+*.pem
+*.p12
+.env
+.env.*
+config.json
+credentials.json
+
+# Packages, staged operating system files and build outputs
+/releases/
+/stage/
+/gui/build/
+*.app/
+*.img
+*.dmg
+*.ipsw
+kernel.macho*
+*.tar.gz
+*.zip
+*.log
+
+# Local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
