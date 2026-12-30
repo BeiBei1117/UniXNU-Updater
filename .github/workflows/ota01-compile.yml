@@ -1,0 +1,21 @@
+name: ota01-ci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-python-tests:
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - name: Check out OTA-01 residual hardening commit
+        uses: actions/checkout@v4
+        with:
+          ref: dd3cc2bef1f2120a85209c82fe359346f553978c
+      - name: Build Updater app (Swift compile check)
+        run: ./gui/build-app.sh
+      - name: Run offline OTA-01 Python regression tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ota_acceptance.py Ota01ResidualPythonTests
