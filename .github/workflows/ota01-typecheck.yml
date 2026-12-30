@@ -1,0 +1,27 @@
+name: ota01-typecheck
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-python-tests:
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - name: Check out OTA-01 residual hardening commit
+        uses: actions/checkout@v4
+        with:
+          ref: dd3cc2bef1f2120a85209c82fe359346f553978c
+      - name: Swift typecheck (no optimization/codegen)
+        run: |
+          set -euo pipefail
+          xcrun --sdk macosx swiftc -typecheck -swift-version 5 \
+            -target arm64-apple-macos13.0 -parse-as-library \
+            -framework AppKit -framework CryptoKit \
+            gui/Sources/Core.swift gui/Sources/Engine.swift gui/Sources/Update.swift \
+            gui/Sources/Diag.swift gui/Sources/CLI.swift gui/Sources/GUI.swift
+      - name: Run offline OTA-01 Python regression tests
+        run: PYTHONDONTWRITEBYTECODE=1 python3 tests/test_ota_acceptance.py Ota01ResidualPythonTests
